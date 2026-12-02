@@ -287,7 +287,30 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--ink-fain
   .step-marker{left:-24px;width:30px;height:30px;font-size:12px}
   .session-block::before{left:-10px;top:17px;bottom:-17px}
 }
+/* --- REACTIONS (speech-bubble cloud) --- */
+.buzz-sec{padding:36px 0 64px;text-align:center}
+.buzz{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 26px;max-width:760px;margin:30px auto 0;padding:8px 0 14px}
+.bub{position:relative;margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px 26px;box-shadow:var(--shadow);opacity:0;transform:translateY(16px) rotate(var(--r,0deg)) scale(.8)}
+.bub::after{content:"";position:absolute;left:30px;bottom:-9px;width:16px;height:16px;background:inherit;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg);border-bottom-right-radius:4px}
+.bub-r::after{left:auto;right:30px}
+.bub-lg{font-size:clamp(24px,3.3vw,36px);background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 18px 40px color-mix(in srgb,var(--accent) 28%,transparent)}
+.bub-lg::after{border-color:var(--accent)}
+.bub-md{font-size:clamp(20px,2.4vw,26px)}
+.rx{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--accent-deep);background:var(--accent-tint);border:1px solid color-mix(in srgb,var(--accent) 20%,transparent);border-radius:999px;padding:6px 13px;opacity:0;transform:translateY(var(--y,0px)) scale(.6)}
+.rx span{font-size:17px;line-height:1}
+.buzz.vis .bub,.buzz.vis .rx{animation:bubPop .6s cubic-bezier(.34,1.56,.64,1) var(--d,0s) forwards,bubBob 6s ease-in-out calc(var(--d,0s) + .6s) infinite}
+@keyframes bubPop{to{opacity:1;transform:translateY(var(--y,0px)) rotate(var(--r,0deg)) scale(1)}}
+@keyframes bubBob{0%,100%{opacity:1;transform:translateY(var(--y,0px)) rotate(var(--r,0deg))}50%{opacity:1;transform:translateY(calc(var(--y,0px) - 7px)) rotate(var(--r,0deg))}}
+.buzz-by{display:inline-flex;align-items:center;gap:14px;margin-top:30px;text-align:left}
+.buzz-av{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--accent-tint);color:var(--accent-deep);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:16px}
+.buzz-name{display:flex;align-items:center;gap:8px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:17px;color:var(--ink)}
+.buzz-name a{display:inline-flex;color:#0A66C2}
+.buzz-name svg{width:16px;height:16px}
+.buzz-role{font-size:14.5px;color:var(--ink-soft);line-height:1.45;max-width:30em}
+.buzz-src{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.04em;color:var(--ink-faint);margin-top:3px}
+@media(max-width:560px){.buzz{gap:20px 14px}.bub{padding:15px 20px}.rx{font-size:14px}}
 @media(prefers-reduced-motion:reduce){
+  .bub,.rx{opacity:1;transform:translateY(var(--y,0px)) rotate(var(--r,0deg));animation:none!important}
   *{transition-duration:0s!important;animation-duration:0s!important}
   .rv,.hero-inner > *{opacity:1;transform:none;animation:none}
   .rv-stagger .cov-card,.rv-stagger .learn-box li,.rv-stagger .stat-card,.rv-stagger .spk-card{opacity:1;transform:none}
@@ -325,6 +348,29 @@ footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--ink-fain
     </div>
   </div>
 </section>
+
+<!-- REACTIONS -->
+<section class="buzz-sec" id="reactions">
+  <div class="wrap">
+    <p class="eyebrow rv">Reactions to the series</p>
+    <div class="buzz rv" role="list">
+      <span class="rx" role="listitem" style="--d:.55s;--y:-18px" aria-label="7 raised-hands reactions on the launch post"><span aria-hidden="true">&#x1F64C;</span> 7</span>
+      <blockquote class="bub bub-lg" role="listitem" style="--d:.1s;--r:-2deg">&ldquo;This is incredible value&rdquo;</blockquote>
+      <span class="rx" role="listitem" style="--d:.7s;--y:14px" aria-label="1 eyes reaction"><span aria-hidden="true">&#x1F440;</span> 1</span>
+      <blockquote class="bub bub-md bub-r" role="listitem" style="--d:.35s;--r:2.5deg;--y:10px">&ldquo;Great content&rdquo;</blockquote>
+      <span class="rx" role="listitem" style="--d:.85s;--y:-12px" aria-label="1 victory-hand reaction"><span aria-hidden="true">&#x270C;&#xFE0F;</span> 1</span>
+    </div>
+    <div class="buzz-by rv rv-d2">
+      <span class="buzz-av" aria-hidden="true">SH</span>
+      <div>
+        <div class="buzz-name">Simon Hawtin <a href="https://www.linkedin.com/in/sihawtin/" target="_blank" rel="noopener" aria-label="Simon Hawtin on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a></div>
+        <p class="buzz-role">B2B marketing leader, growth and demand gen for seed to Series A tech start-ups</p>
+        <p class="buzz-src">Replying to the series launch &middot; Nov 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <!-- WHAT THIS SERIES COVERS -->
 <section class="soft" id="covers">
